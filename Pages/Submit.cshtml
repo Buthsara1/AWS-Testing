@@ -1,0 +1,45 @@
+@page
+@model AWS_Testing.Pages.SubmitModel
+
+<h2>Submit Your Details</h2>
+
+<form method="post">
+    <div>
+        <label asp-for="Person.FullName"></label>
+        <input asp-for="Person.FullName" />
+        <span asp-validation-for="Person.FullName"></span>
+    </div>
+    <div>
+        <label asp-for="Person.IdNo"></label>
+        <input asp-for="Person.IdNo" />
+        <span asp-validation-for="Person.IdNo"></span>
+    </div>
+    <div>
+        <label asp-for="Person.CurrentWorkingPlace"></label>
+        <input asp-for="Person.CurrentWorkingPlace" />
+        <span asp-validation-for="Person.CurrentWorkingPlace"></span>
+    </div>
+    <div>
+        <label asp-for="Person.LastSchoolAttended"></label>
+        <input asp-for="Person.LastSchoolAttended" />
+        <span asp-validation-for="Person.LastSchoolAttended"></span>
+    </div>
+    <button type="submit">Submit</button>
+</form>
+
+@if (Model.IsSubmitted)
+{
+    <div>
+        <h3>Details Submitted!</h3>
+        <ul>
+            <li><strong>Name in Full:</strong> @Model.Person.FullName</li>
+            <li><strong>ID No:</strong> @Model.Person.IdNo</li>
+            <li><strong>Current Working Place:</strong> @Model.Person.CurrentWorkingPlace</li>
+            <li><strong>Last School Attended:</strong> @Model.Person.LastSchoolAttended</li>
+        </ul>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
